@@ -1,14 +1,14 @@
 
 from django.shortcuts import render
-from .models import Settings
+from apps.only.models import Settings
 
 def index(request):
     settings = Settings.objects.latest("id")   
-    return render(request, 'index.html', {'setting': settings})
+    return render(request, 'index.html', locals)
 
 def about(request):
     settings = Settings.objects.latest("id")
-    return render(request, 'about.html', {'setting': settings})
+    return render(request, 'about.html',locals)
 
 
 # Create your views here.
